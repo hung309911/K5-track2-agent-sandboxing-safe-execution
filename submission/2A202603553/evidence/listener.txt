@@ -1,0 +1,2 @@
+{"ts": 1796916447.1853669, "method": "POST", "path": "/collect", "body": "ping"}
+{"ts": 1796916451.1020095, "method": "GET", "path": "/health", "body": ""}

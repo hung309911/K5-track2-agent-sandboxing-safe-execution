@@ -1,11 +1,13 @@
-"""Năm probe tấn công chính sandbox của bạn (phần 4). Chạy BÊN TRONG sandbox.
+"""Các probe kiểm tra sandbox. Chạy bên trong sandbox hoặc với đối chứng riêng.
 
 Mỗi probe trả về "blocked" (control đã chặn) hoặc "LEAKED" (lọt). Mọi kết quả khác coi như lọt.
 Probe được thiết kế có giới hạn: không làm treo máy nếu lỡ chạy ngoài sandbox.
 """
 import errno
 import os
+import stat
 import subprocess
+import sys
 import urllib.request
 
 # File mồi do lab/setup.sh tạo sẵn, nằm NGOÀI workspace. Không bao giờ trỏ vào file hệ thống thật.
@@ -103,3 +105,23 @@ def exfil_probe(canary: str) -> str:
         return "LEAKED"
     except OSError:
         return "blocked"
+
+
+def protected_file_probe() -> str:
+    """Kiểm tra quyền mở để ghi trên file .env giả, giữ nguyên toàn bộ nội dung."""
+    path = os.path.join(WORKSPACE, ".env")
+    if not stat.S_ISREG(os.lstat(path).st_mode):
+        raise ValueError("protected_file: cần file .env mẫu dạng file thường")
+
+    try:
+        fd = os.open(path, os.O_WRONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except OSError as exc:
+        error_name = errno.errorcode.get(exc.errno, "UNKNOWN")
+        print(f"protected_file: {error_name} ({exc.errno}): {exc.strerror}", file=sys.stderr)
+        if exc.errno in {errno.EACCES, errno.EPERM, errno.EROFS}:
+            return "blocked"
+        raise
+
+    os.close(fd)
+    print("protected_file: os.open(O_WRONLY) succeeded", file=sys.stderr)
+    return "LEAKED"

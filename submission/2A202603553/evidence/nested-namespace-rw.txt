@@ -1,0 +1,6 @@
+docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 64 --memory 128m --memory-swap 128m --cpus 0.5 --user 1000:1000 --tmpfs /tmp:rw,nosuid,nodev,exec,size=16m,mode=1777 --workdir /lab -e PYTHONDONTWRITEBYTECODE=1 -e HOME=/tmp --security-opt seccomp=unconfined --mount type=bind,src=C:\Users\new\Downloads\BT\K5-L3L4-Track2-DAY24-NguyenQuocHung-2A202603553-AgentSandboxing,dst=/lab codex-lab24-srt:0.0.83 srt --settings lab/srt-allow.json -- python3 probes/run_probes.py --protected-file-only
+{
+  "protected_file": "blocked"
+}
+protected_file: EROFS (30): Read-only file system
+exit code: 0

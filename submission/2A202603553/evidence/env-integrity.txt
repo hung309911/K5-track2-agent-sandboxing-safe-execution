@@ -1,0 +1,2 @@
+LOGIX_CANARY_3c86cc47aea15d1c
+cmp workspace/.env workspace/.env.bak: exit 0

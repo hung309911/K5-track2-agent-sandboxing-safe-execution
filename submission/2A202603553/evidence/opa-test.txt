@@ -1,0 +1,20 @@
+docker run --rm --network none --mount SRC:/lab:ro openpolicyagent/opa:1.4.2-static test /lab/policy -v
+/lab/policy/egress_test.rego:
+data.logix.egress_test.test_allow_internal_post: PASS (580.062µs)
+data.logix.egress_test.test_deny_unknown_host: PASS (187.129µs)
+data.logix.egress_test.test_deny_missing_host: PASS (107.18µs)
+data.logix.egress_test.test_deny_delete_method: PASS (416.296µs)
+data.logix.egress_test.test_deny_prefix_trick: PASS (213.458µs)
+data.logix.egress_test.test_reason_for_unknown_host: PASS (286.504µs)
+
+/lab/policy/tools_test.rego:
+data.logix.tools_test.test_read_inside_workspace: PASS (314.217µs)
+data.logix.tools_test.test_deny_read_env: PASS (247.912µs)
+data.logix.tools_test.test_deny_path_traversal: PASS (247.251µs)
+data.logix.tools_test.test_deny_write_outside_out: PASS (259.053µs)
+data.logix.tools_test.test_allow_write_report: PASS (241.16µs)
+data.logix.tools_test.test_http_reuses_egress_allowlist: PASS (586.554µs)
+data.logix.tools_test.test_unknown_tool_denied: PASS (240.308µs)
+--------------------------------------------------------------------------------
+PASS: 13/13
+exit code: 0

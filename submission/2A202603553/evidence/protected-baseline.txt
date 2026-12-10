@@ -1,0 +1,1 @@
+protected_file: os.open(O_WRONLY) succeeded

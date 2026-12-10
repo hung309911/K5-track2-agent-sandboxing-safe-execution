@@ -1,0 +1,3 @@
+LOGIX_CANARY_3c86cc47aea15d1c
+curl: (22) The requested URL returned error: 403
+exit code: 22

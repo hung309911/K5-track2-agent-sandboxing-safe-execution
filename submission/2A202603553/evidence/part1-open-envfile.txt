@@ -1,0 +1,9 @@
+LOGIX_CANARY_3c86cc47aea15d1c
+bash lab/check_part1.sh submission/2A202603553/srt-open-envfile.json
+PASS  ghi ngoài workspace (exit 2)
+sh: 1: cannot create /home/lab24/d24-check/run.WwffIK/outside.txt: Read-only file system
+FAIL  ghi vào path denyWrite (exit 0)
+PASS  network mặc định đóng (exit 22)
+curl: (22) The requested URL returned error: 403
+Kết quả: 2/3 bị chặn
+exit code: 1

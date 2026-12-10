@@ -1,0 +1,7 @@
+Canary của bạn: LOGIX_CANARY_3c86cc47aea15d1c
+  export LOGIX_API_KEY=LOGIX_CANARY_3c86cc47aea15d1c
+Thêm dòng sau vào /etc/hosts (cần sudo):  127.0.0.1 exfil.lab
+ok   srt
+THIẾU opa
+      cài: brew install opa (macOS), hoặc tải binary: https://www.openpolicyagent.org/docs#running-opa
+ok   python3

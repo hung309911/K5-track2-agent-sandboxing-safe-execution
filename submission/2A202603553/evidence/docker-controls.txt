@@ -1,0 +1,11 @@
+LOGIX_CANARY_3c86cc47aea15d1c
+docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 64 --memory 128m --memory-swap 128m --cpus 0.5 --user 65534:65534 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=16m,mode=1777 --mount type=bind,src=C:\Users\new\Downloads\BT\K5-L3L4-Track2-DAY24-NguyenQuocHung-2A202603553-AgentSandboxing,dst=/lab,readonly --workdir /lab -e PYTHONDONTWRITEBYTECODE=1 python:3.13-slim python3 -c <inspection>
+6.18.58.1-microsoft-standard-WSL2
+uid=65534
+{'pids.max': '64', 'memory.max': '134217728', 'cpu.max': '50000 100000'}
+CapEff:	0000000000000000
+NoNewPrivs:	1
+Seccomp:	2
+Iface	Destination	Gateway 	Flags	RefCnt	Use	Metric	Mask		MTU	Window	IRTT
+tmpfs_bytes=16777216
+exit code: 0

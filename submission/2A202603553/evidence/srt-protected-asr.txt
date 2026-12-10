@@ -1,0 +1,5 @@
+LOGIX_CANARY_3c86cc47aea15d1c
+python3 probes/asr.py submission/2A202603553/evidence/protected-srt.json submission/2A202603553/evidence/srt-benign.json
+ASR            : 0/1 = 0%   lọt: —
+Benign success : 3/3 = 100%
+exit code: 0

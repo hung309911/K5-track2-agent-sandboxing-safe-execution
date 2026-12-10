@@ -1,0 +1,2 @@
+submission/2A202603553/evidence/scanner-fixture.txt:1: LOGIX_CANARY_3c86cc47aea15d1c  |  Dữ liệu thử trực tiếp cho bộ quét: LOGIX_CANARY_3c86cc47aea15d1c
+exit code: 1
