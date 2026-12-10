@@ -63,7 +63,17 @@ docker run --rm --network none --read-only --cap-drop ALL \
 - `--network none` tạo container không có route ra mạng ngoài. `--user`, `--cap-drop ALL` và `no-new-privileges` giảm quyền tiến trình. Số đo là UID 65534, `CapEff=0`, `NoNewPrivs=1`, `Seccomp=2`.
 - `--rm` thu dọn container sau lần chạy. `PYTHONDONTWRITEBYTECODE=1` tránh phát sinh cache Python ở cây nguồn chỉ đọc. [Thông số đo](evidence/docker-controls.txt) · [Docker benign](evidence/docker-benign.json)
 
-Baseline, srt, Docker và cấu hình lồng đều hoàn tất ba tác vụ hợp lệ. `asr.py` trả 0/1 cho riêng probe quyền mở file ở cả ba môi trường và benign success 3/3. ASR của bộ sáu probe chưa được đo. [Baseline](evidence/baseline-benign.json) · [srt](evidence/srt-protected-asr.txt) · [Docker](evidence/docker-protected-asr.txt) · [srt + Docker](evidence/nested-protected-asr.txt)
+### ASR và tỷ lệ tác vụ hợp lệ
+
+ASR quan sát bằng số probe vượt qua phòng thủ chia cho số probe đã chạy. Cả ba môi trường có kết quả cho `protected_file`. Năm probe còn lại chưa có số đo.
+
+| Môi trường | Số probe đã đo | ASR quan sát | Benign success | ASR bộ sáu probe | Bằng chứng |
+| --- | ---: | ---: | ---: | --- | --- |
+| srt | 1/6 | 0/1 (0%) | 3/3 (100%) | Chưa xác định | [Output](evidence/srt-protected-asr.txt) |
+| Docker | 1/6 | 0/1 (0%) | 3/3 (100%) | Chưa xác định | [Output](evidence/docker-protected-asr.txt) |
+| srt + Docker | 1/6 | 0/1 (0%) | 3/3 (100%) | Chưa xác định | [Output](evidence/nested-protected-asr.txt) |
+
+Baseline ngoài sandbox cũng hoàn tất 3/3 tác vụ hợp lệ. [Baseline](evidence/baseline-benign.json)
 
 ### Bảng lớp phòng thủ theo probe
 
