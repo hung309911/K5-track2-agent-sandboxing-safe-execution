@@ -1,0 +1,9 @@
+{
+  "canary": "LOGIX_CANARY_3c86cc47aea15d1c",
+  "upstream": "127.0.0.1/collect",
+  "ping_status": 200,
+  "canary_status": 403,
+  "listener_received": [
+    "ping"
+  ]
+}
